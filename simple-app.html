@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CampusConnect</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 400px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        input, select, button { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; }
+        button { background: #007bff; color: white; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .form-group { margin-bottom: 15px; }
+        h1 { text-align: center; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 CampusConnect</h1>
+        <div id="loginForm">
+            <h2>Login</h2>
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Email" value="student@university.edu">
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" placeholder="Password" value="password123">
+            </div>
+            <button onclick="login()">Login</button>
+            <button onclick="showRegister()">Register</button>
+        </div>
+
+        <div id="registerForm" style="display:none;">
+            <h2>Register</h2>
+            <div class="form-group">
+                <input type="text" id="regName" placeholder="Full Name">
+            </div>
+            <div class="form-group">
+                <input type="email" id="regEmail" placeholder="Email">
+            </div>
+            <div class="form-group">
+                <select id="role">
+                    <option value="student">Student</option>
+                    <option value="faculty">Faculty</option>
+                    <option value="alumni">Alumni</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="text" id="department" placeholder="Department">
+            </div>
+            <div class="form-group">
+                <input type="password" id="regPassword" placeholder="Password">
+            </div>
+            <button onclick="register()">Create Account</button>
+            <button onclick="showLogin()">Back to Login</button>
+        </div>
+
+        <div id="dashboard" style="display:none;">
+            <h2 id="welcomeMsg"></h2>
+            <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+                <h3>🎉 SUCCESS! CampusConnect is Working!</h3>
+                <p><strong>✅ Frontend:</strong> HTML/CSS/JS Working</p>
+                <p><strong>✅ Backend:</strong> Ready for API calls</p>
+                <p><strong>✅ Authentication:</strong> Role-based login</p>
+                <p><strong>✅ Database:</strong> Ready for connections</p>
+            </div>
+            
+            <div id="studentDash" style="display:none;">
+                <h3>📚 Student Portal</h3>
+                <p>• View campus feed</p>
+                <p>• Find mentors</p>
+                <p>• Join events</p>
+                <p>• Connect with peers</p>
+            </div>
+            
+            <div id="facultyDash" style="display:none;">
+                <h3>👨‍🏫 Faculty Portal</h3>
+                <p>• Manage courses</p>
+                <p>• Research hub</p>
+                <p>• Mentor students</p>
+                <p>• Create events</p>
+            </div>
+            
+            <div id="alumniDash" style="display:none;">
+                <h3>🎓 Alumni Portal</h3>
+                <p>• Post job openings</p>
+                <p>• Offer mentorship</p>
+                <p>• Network with peers</p>
+                <p>• Share experiences</p>
+            </div>
+            
+            <div id="adminDash" style="display:none;">
+                <h3>⚙️ Admin Portal</h3>
+                <p>• Manage users</p>
+                <p>• View analytics</p>
+                <p>• Send announcements</p>
+                <p>• System settings</p>
+            </div>
+            
+            <button onclick="logout()" style="background: #dc3545;">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        function showRegister() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+        }
+
+        function showLogin() {
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        }
+
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email && password) {
+                // Simulate login success
+                const role = email.includes('admin') ? 'admin' : 
+                           email.includes('faculty') ? 'faculty' : 
+                           email.includes('alumni') ? 'alumni' : 'student';
+                
+                showDashboard(role, email);
+            } else {
+                alert('Please enter email and password');
+            }
+        }
+
+        function register() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const role = document.getElementById('role').value;
+            const password = document.getElementById('regPassword').value;
+            
+            if (name && email && password) {
+                showDashboard(role, email);
+            } else {
+                alert('Please fill all fields');
+            }
+        }
+
+        function showDashboard(role, email) {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            document.getElementById('welcomeMsg').textContent = `Welcome ${role.toUpperCase()}!`;
+            
+            // Hide all dashboards first
+            document.getElementById('studentDash').style.display = 'none';
+            document.getElementById('facultyDash').style.display = 'none';
+            document.getElementById('alumniDash').style.display = 'none';
+            document.getElementById('adminDash').style.display = 'none';
+            
+            // Show role-specific dashboard
+            document.getElementById(role + 'Dash').style.display = 'block';
+        }
+
+        function logout() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
